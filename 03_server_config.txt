@@ -1,0 +1,46 @@
+# DocVerify Server Configuration
+# Environment: Production
+# Generated: 2025-05-01T08:00:00Z
+# DO NOT MODIFY — this file is cryptographically signed
+
+[server]
+host = 0.0.0.0
+port = 8443
+protocol = HTTPS
+tls_version = TLS_1_3
+cert_path = /etc/ssl/certs/docverify.crt
+key_path  = /etc/ssl/private/docverify.key
+
+[crypto]
+signing_algorithm   = RSA-PKCS1-v1_5
+hash_algorithm      = SHA-256
+key_size_bits       = 2048
+signature_encoding  = base64
+timestamp_format    = ISO8601
+
+[database]
+host     = db.internal.docverify.io
+port     = 5432
+name     = docverify_prod
+user     = svc_docverify
+pool_min = 2
+pool_max = 20
+ssl_mode = require
+
+[storage]
+backend       = s3
+bucket        = docverify-signed-docs
+region        = af-south-1
+encryption    = AES-256-SSE
+
+[audit]
+enabled       = true
+log_level     = INFO
+log_path      = /var/log/docverify/audit.log
+retain_days   = 365
+alert_email   = security@docverify.io
+
+[rate_limits]
+sign_per_minute   = 60
+verify_per_minute = 120
+keygen_per_hour   = 10

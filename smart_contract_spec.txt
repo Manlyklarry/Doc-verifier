@@ -1,0 +1,75 @@
+SMART CONTRACT SPECIFICATION
+============================
+Project:    AfriPay Escrow Protocol v2.1
+Author:     Kwame Darko <k.darko@afripay.io>
+Date:       09 February 2025
+Status:     DRAFT — Pending Security Review
+Doc Hash:   (to be populated after signing)
+
+1. PURPOSE
+----------
+This specification defines the logic for the AfriPay Escrow Smart Contract,
+deployed on an EVM-compatible chain. It governs the conditional release of
+funds between a Buyer and a Seller, mediated by a trusted Arbiter.
+
+2. PARTIES
+----------
+  - BUYER   : initiates the escrow deposit
+  - SELLER  : recipient of funds upon successful delivery confirmation
+  - ARBITER : neutral third-party (AfriPay DAO multisig) with dispute authority
+
+3. STATE MACHINE
+----------------
+  IDLE ──[deposit()]--> FUNDED
+  FUNDED ──[confirmDelivery()]--> RELEASED   (buyer confirms; seller paid)
+  FUNDED ──[raiseDispute()]--> DISPUTED      (buyer or seller disputes)
+  DISPUTED ──[arbitrate(winner)]--> RESOLVED  (arbiter decides)
+  FUNDED ──[refund()]--> REFUNDED            (timeout: 30 days with no action)
+
+4. FUNCTION SIGNATURES
+----------------------
+  deposit(address seller, address arbiter) payable
+    - Locks msg.value into escrow
+    - Emits EscrowCreated(buyer, seller, arbiter, amount)
+
+  confirmDelivery()
+    - Callable by buyer only
+    - Transfers full balance to seller
+    - Emits FundsReleased(seller, amount)
+
+  raiseDispute()
+    - Callable by buyer or seller
+    - Sets state to DISPUTED
+    - Emits DisputeRaised(initiator)
+
+  arbitrate(address payable winner)
+    - Callable by arbiter only while in DISPUTED state
+    - Transfers full balance to winner (must be buyer or seller)
+    - Emits DisputeResolved(winner, amount)
+
+  refund()
+    - Callable by buyer if 30 days elapsed with no confirmDelivery()
+    - Emits Refunded(buyer, amount)
+
+5. SECURITY CONSIDERATIONS
+--------------------------
+  [!] Reentrancy: Use checks-effects-interactions pattern on all transfers.
+  [!] Arbiter trust: Current design is single-key; upgrade to 3-of-5 multisig
+      before mainnet deployment.
+  [!] Integer overflow: Use Solidity 0.8+ built-in overflow protection.
+  [!] Front-running: deposit() amount is visible in mempool; acceptable for
+      this use case as amount is agreed off-chain before deposit.
+
+6. AUDIT REQUIREMENTS
+---------------------
+This contract MUST undergo a third-party security audit before deployment.
+Recommended auditors: ChainSecurity, OpenZeppelin, or Trail of Bits.
+Estimated audit window: 3–4 weeks.
+
+7. CHANGELOG
+------------
+  v2.1 (09-Feb-2025) : Added timeout refund mechanism; clarified arbiter scope
+  v2.0 (15-Jan-2025) : Refactored state machine; added dispute flow
+  v1.0 (01-Dec-2024) : Initial draft
+
+-- END OF SPECIFICATION --

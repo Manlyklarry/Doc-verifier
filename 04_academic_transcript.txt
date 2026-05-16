@@ -1,0 +1,51 @@
+UNIVERSITY OF GHANA — OFFICIAL ACADEMIC TRANSCRIPT
+====================================================
+STUDENT INFORMATION
+-------------------
+Full Name    : Kwame Asante Boateng
+Student ID   : UG/CS/2021/0847
+Programme    : BSc Computer Science
+Department   : Computer Science & Engineering
+Faculty      : Physical & Mathematical Sciences
+Enrollment   : September 2021
+Status       : Active
+
+ACADEMIC RECORD — YEAR 3 (2023/2024)
+--------------------------------------
+SEMESTER 1
+  UGCS 301  Data Structures & Algorithms       A    3.0 credits
+  UGCS 311  Computer Networks                  A-   3.0 credits
+  UGCS 321  Cryptography & Network Security    A+   3.0 credits
+  UGCS 331  Database Systems                   A+  3.0 credits
+  UGCS 341  Operating Systems                  A    3.0 credits
+  Semester GPA: 3.87 / 4.00
+
+SEMESTER 2
+  UGCS 302  Algorithm Design & Analysis        A    3.0 credits
+  UGCS 312  Software Engineering               A+   3.0 credits
+  UGCS 322  Distributed Systems                B+   3.0 credits
+  UGCS 332  Machine Learning Fundamentals      A    3.0 credits
+  UGCS 399  Research Project (Cryptography)    A+   6.0 credits
+  Semester GPA: 3.91 / 4.00
+
+CUMULATIVE ACADEMIC PERFORMANCE
+---------------------------------
+  Total Credits Earned   : 90
+  Cumulative GPA         : 3.84 / 4.00
+  Classification         : First Class Honours (in progress)
+
+HONOURS & AWARDS
+-----------------
+  - Dean's List: 2021/2022, 2022/2023, 2023/2024
+  - Best Final Year Project Nominee: "Document Integrity Verification
+    using RSA Digital Signatures and SHA-256" (2024)
+
+VERIFICATION
+-------------
+This transcript is an OFFICIAL document of the University of Ghana.
+Any alteration renders it invalid. Verify authenticity at:
+https://verify.ug.edu.gh using Document ID: TR-2024-UG-084712
+
+Issued by: Academic Registry
+Date     : 1st May 2025
+Registrar: Prof. Abena Kyei-Mensah
